@@ -152,6 +152,9 @@ const CategoryPage = ({ title, data, addToCart, interactive = true, weightOption
   return (
     <div className='container mx-auto py-8'>
       <h1 className='text-3xl font-bold mb-6 text-center'>{title}</h1>
+      {data.length === 0 && (
+        <p className='text-center text-gray-500 py-16'>No products available right now. Please check back soon.</p>
+      )}
       <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8'>
         {data.map((item) => (
           <div key={item.id} className='bg-white shadow-md rounded-lg overflow-hidden'>
