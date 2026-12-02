@@ -17,6 +17,10 @@ import Checkout from './components/Checkout/Checkout'
 import Terms from './components/Terms/terms'
 import Policy from './components/Terms/privacy'
 import About from './components/Terms/AboutUs'
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/Admin/ProtectedRoute';
+import AdminLogin from './Pages/Admin/AdminLogin';
+import AdminDashboard from './Pages/Admin/AdminDashboard';
 
 const App = () => {
   const [cartItems, setCartItems] = useState([]);
@@ -97,6 +101,7 @@ const App = () => {
     };
 
   return (
+    <AuthProvider>
     <Router>
       <div className='bg-white duration-200 min-h-screen flex flex-col'>
         <Navbar cartItems={cartItems} toggleCart={toggleCart} onDelete={handleDeleteItem} />
@@ -122,12 +127,15 @@ const App = () => {
             <Route path="/Terms-Conditions" element={<Terms />} />
             <Route path="/Privacy-Policy" element={<Policy />} />
             <Route path="/AboutUs" element={<About />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
 
           </Routes>
         </div>
         <Footer />
       </div>
     </Router>
+    </AuthProvider>
   );
 };
 
